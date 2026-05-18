@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./src/output.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- ========= Navbar ========= -->
+    <nav class="bg-gray-200 font-medium p-4 px-[100px]">
+        <ul class="flex justify-between m-auto sm:gap-10 sm:w-[100%] md:w-[80%] lg:w-[60%] xl:w-[40%] ">
+            <li>
+                <a href="#index.html">Home</a>
+            </li>
+            <li>
+                <a href="#about.html">About</a>
+            </li>
+            <li>
+                <a href="#service.html">Service</a>
+            </li>
+            <li>
+                <a href="#contact.html">Contact</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ========= Card Product ========= -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-5 card_product w-[95%] m-auto">
+        <div class="bg-white shadow-lg rounded overflow-hidden">
+            <img class="w-full h-[200px] object-cover" src="./images/p1.png" alt="">
+            <div class="p-4">
+                <p class="mb-3">Lorem ipsum dolor sit amet.</p>
+                <button class="btn-green">View Detail</button>
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    const cardProduct = document.querySelector('.card_product')
+    const cardData = [
+        {
+            id: 1,
+            image: "./images/p1.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 2,
+            image: "./images/p2.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 3,
+            image: "./images/p3.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 4,
+            image: "./images/p4.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 5,
+            image: "./images/p5.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 6,
+            image: "./images/p6.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 7,
+            image: "./images/p7.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+        {
+            id: 8,
+            image: "./images/p8.png",
+            title: "Lorem ipsum dolor sit amet."
+        },
+    ]
+
+    const result = cardData.map(item => {
+        return `
+            <div class="bg-white shadow rounded p-3">
+                <img src="${item.image}" class="w-full h-[180px] object-cover">
+                <p class="mt-2">${item.title}</p>
+                <button 
+                    type="button"
+                    onclick="viewDetail(${item.id})"
+                    class="bg-green-600 text-white px-3 py-1 rounded mt-2"
+                >
+                    View Detail
+                </button>
+            </div>
+        `
+    }).join("")
+
+    cardProduct.innerHTML = result
+</script>
+
+</html>

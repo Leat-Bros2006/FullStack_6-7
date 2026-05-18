@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Flow System</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div id="loginPage" class="card">
+        <h2>Login Page</h2>
+        <form id="loginForm" onsubmit="">
+            <div class="input-group">
+                <label>Username</label>
+                <input id="name" type="text" required placeholder="Enter your username">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input id="password" type="password" required placeholder="Enter your password">
+            </div>
+            <button type="submit">[Sign In]</button>
+            <div id="messageError">
+
+            </div>
+        </form>
+        <p class="switch-text">
+            Don't have an account? <a href="register.html">[Create One]</a>
+        </p>
+    </div>
+</body>
+<script>
+    // ========== Control login page ========== 
+    const loginPage = document.getElementById("loginForm")
+    const messageError = document.getElementById("messageError")
+    loginPage.addEventListener("click", (e) => {
+        e.preventDefault()
+        const name = document.getElementById("name")
+        const password = document.getElementById("password")
+
+        const valueName = name.value.trim()
+        const valuePassword = password.value.trim()
+
+        if (valueName === "" || valuePassword === "") {
+            messageError.innerHTML = `<p style="color:red;margin-top:5px;">Please input value in filed</p>`
+            return;
+        }
+        window.location.href = "home.html"
+
+    })
+</script>
+
+</html>

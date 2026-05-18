@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="card">
+        <h2>Register Page</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input id="name" type="text" required placeholder="Enter your full name">
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input id="email" type="email" required placeholder="Enter your email">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input id="password" type="password" required placeholder="Create a password">
+            </div>
+            <button id="registerPage" type="button">[Sign Up]</button>
+            <div id="messageError">
+            </div>
+        </form>
+        <p class="switch-text">
+            Already have an account? <a href="index.html">Back to Login</a>
+        </p>
+    </div>
+</body>
+<script>
+    const registerPage = document.getElementById("registerPage")
+    const messageError = document.getElementById("messageError")
+
+    registerPage.addEventListener("click", () => {
+        const name = document.getElementById("name")
+        const email = document.getElementById("email")
+        const password = document.getElementById("password")
+
+        const valueName = name.value.trim()
+        const valueEmail = email.value.trim()
+        const valuePassword = password.value.trim()
+
+        if (valueName === "" || valueEmail === "" || valuePassword === "") {
+            messageError.innerHTML = `<p style="color:red;margin-top:5px;">Please input value in filed</p>`
+            return;
+        }
+
+        // redirect ទៅ login page
+        window.location.href = "index.html"
+    })
+</script>
+
+</html>

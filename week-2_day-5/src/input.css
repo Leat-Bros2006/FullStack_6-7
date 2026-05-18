@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer components {
+    .btn-green {
+        @apply rounded py-1.5 px-3 text-white bg-green-600 hover:bg-green-700 transition-all cursor-pointer;
+    }
+}
