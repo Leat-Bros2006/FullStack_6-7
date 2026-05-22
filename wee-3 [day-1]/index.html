@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <title>Course List & Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <!-- =========== Header =========== -->
+    <header class="bg-blue-600 text-white p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold cursor-pointer" onclick="showListPage()">E-Learning Course</h1>
+        </div>
+    </header>
+
+    <!-- =========== List-Page =========== -->
+    <main id="list-page" class="container mx-auto p-4">
+        <div class="mb-6 flex flex-wrap items-center gap-4 bg-white p-4 rounded-lg shadow-sm">
+            <label for="category-filter" class="font-medium text-gray-700">Filter by Category:</label>
+            <select id="category-filter" onchange="filterCourses()"
+                class="border border-gray-300 rounded p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="all">All Categories</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Design">Design</option>
+                <option value="Data Science">Data Science</option>
+            </select>
+        </div>
+
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </div>
+
+        <div id="no-course-msg" class="hidden text-center py-12">
+            <p class="text-xl text-gray-500 font-semibold">⚠️ No courses found</p>
+        </div>
+    </main>
+
+    <!-- =========== Detail-page =========== -->
+    <main id="detail-page" class="container mx-auto p-4 hidden">
+        <button onclick="showListPage()" class="mb-4 inline-flex items-center text-blue-600 hover:underline">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-5 h-5 mr-1">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+            </svg> Back to Courses
+        </button>
+
+        <div id="course-detail-content" class="bg-white rounded-lg shadow-md p-6 max-w-3xl mx-auto">
+        </div>
+    </main>
+</body>
+<script>
+    // create data
+    const courses = [
+        {
+            id: 1,
+            title: "Frontend Bootcamp (HTML/CSS)",
+            category: "Web Development",
+            level: "Beginner", 
+            banner: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500", desc: "Learn the fundamentals of web creation."
+        },
+        {
+            id: 2,
+            title: "Advanced React js",
+            category: "Web Development",
+            level: "Advanced", 
+            banner: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500", 
+            desc: "Master React Hooks, Context API, and Redux."
+        },
+        {
+            id: 3,
+            title: "UI/UX Design Basics",
+            category: "Design", 
+            level: "Beginner",
+            banner: "https://i.pinimg.com/736x/88/16/8c/88168c52a7af961504f4e9380123e83e.jpg", 
+            desc: "Introduction to Figma and user-centric design."
+        },
+        {
+            id: 4,
+            title: "Python for Data Science",
+            category: "Data Science",
+            level: "Intermediate", 
+            banner: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500", 
+            desc: "Analyze data using Pandas and NumPy."
+        },
+        {
+            id: 5,
+            title: "Node.js Backend Developer",
+            category: "Web Development",
+            level: "Intermediate", 
+            banner: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500", 
+            desc: "Build scalable APIs using Express and MongoDB."
+        },
+        {
+            id: 6,
+            title: "Machine Learning Essentials",
+            category: "Data Science",
+            level: "Advanced", 
+            banner: "https://images.unsplash.com/photo-1527474305487-b87b222841cc?w=500", 
+            desc: "Deep dive into algorithms and predictive modeling."
+        }
+    ];
+
+    // Show all course
+    function renderCourses(filteredCourses) {
+        const grid = document.getElementById('courses-grid');
+        const noCourseMsg = document.getElementById('no-course-msg');
+        grid.innerHTML = '';
+
+        if (filteredCourses.length === 0) {
+            noCourseMsg.classList.remove('hidden');
+            return;
+        } else {
+            noCourseMsg.classList.add('hidden');
+        }
+
+        filteredCourses.forEach(course => {
+            grid.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col justify-between">
+                        <img src="${course.banner}" alt="${course.title}" class="w-full h-48 object-cover">
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-0.5 rounded font-medium">${course.category}</span>
+                                <span class="bg-green-100 text-green-800 text-xs px-2.5 py-0.5 rounded font-medium">${course.level}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">${course.title}</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">${course.desc}</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 border-t">
+                            <button onclick="showDetailPage(${course.id})" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-center py-2 rounded font-medium transition flex justify-center items-center gap-1">
+                                View Details 
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+        });
+    }
+
+    // Filter by category
+    function filterCourses() {
+        const selectedCategory = document.getElementById('category-filter').value;
+        if (selectedCategory === 'all') {
+            renderCourses(courses);
+        } else {
+            const filtered = courses.filter(c => c.category === selectedCategory);
+            renderCourses(filtered);
+        }
+    }
+
+    // go to detail
+    function showDetailPage(courseId) {
+        const course = courses.find(c => c.id === courseId);
+        if (!course) return;
+
+        document.getElementById('list-page').classList.add('hidden');
+        document.getElementById('detail-page').classList.remove('hidden');
+
+        const detailContent = document.getElementById('course-detail-content');
+        detailContent.innerHTML = `
+                <img src="${course.banner}" alt="${course.title}" class="w-full h-64 object-cover rounded-lg mb-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded font-semibold">${course.category}</span>
+                    <span class="bg-green-100 text-green-800 text-sm px-3 py-1 rounded font-semibold">${course.level}</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">${course.title}</h2>
+                <p class="text-gray-700 leading-relaxed">${course.desc} Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            `;
+    }
+
+    // go back list page
+    function showListPage() {
+        document.getElementById('detail-page').classList.add('hidden');
+        document.getElementById('list-page').classList.remove('hidden');
+    }
+
+    // first render
+    renderCourses(courses);
+</script>
+</html>
